@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sensorfault"
+version = "0.1.0"
+description = "센서 고장 시뮬레이터 + 진단 학습 도구"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "내이름"}]
