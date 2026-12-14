@@ -39,3 +39,22 @@ def test_moving_average():
 def test_remove_outliers():
     data = [1] * 20 + [100]
     assert sf.remove_outliers(data, limit=3)[-1] is None
+
+def test_detect_stuck():
+    data = sf.stuck(sf.temperature(50, seed=1), start=20)
+    assert any("stuck" in r for r in sf.detect_fault(data))
+
+
+def test_detect_dropout():
+    data = sf.dropout(sf.temperature(100, seed=1), prob=0.2, seed=1)
+    assert any("dropout" in r for r in sf.detect_fault(data))
+
+
+def test_detect_spike():
+    data = sf.inject_spike(sf.temperature(100, seed=1), 50, 99)
+    assert any("spike" in r for r in sf.detect_fault(data))
+
+
+def test_detect_drift():
+    data = sf.drift(sf.temperature(100, seed=1), rate=0.1)
+    assert any("drift" in r for r in sf.detect_fault(data))

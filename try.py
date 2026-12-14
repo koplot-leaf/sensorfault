@@ -1,9 +1,10 @@
 import sensorfault as sf
 
-data = sf.vibration(10, seed=1)
-broken = sf.inject_spike(data, 5, 9.9)   # 스파이크 고장
-fixed = sf.moving_average(broken, 3)     # 이동평균으로 완화
+normal = sf.temperature(100, seed=1)
+print("정상 데이터:", sf.detect_fault(normal))
 
-print("정상:", data)
-print("고장:", broken)
-print("정리:", fixed)
+broken = sf.stuck(normal, start=40)
+print("멈춤 고장:", sf.detect_fault(broken))
+
+broken = sf.inject_spike(normal, 50, 99)
+print("스파이크 고장:", sf.detect_fault(broken))
