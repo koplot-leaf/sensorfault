@@ -26,3 +26,19 @@ def inject_spike(data, index, value):
     result = list(data)
     result[index] = value
     return result
+
+def saturate(data, max_value, min_value=None):
+    """포화: 측정 범위를 넘는 값이 한계값에서 잘린다."""
+    result = []
+    for v in data:
+        if v is not None and v > max_value:
+            v = max_value
+        if v is not None and min_value is not None and v < min_value:
+            v = min_value
+        result.append(v)
+    return result
+
+
+def quantize(data, step=0.5):
+    """양자화: 낮은 ADC 해상도처럼 값이 step 단위로 뭉툭해진다."""
+    return [None if v is None else round(round(v / step) * step, 3) for v in data]

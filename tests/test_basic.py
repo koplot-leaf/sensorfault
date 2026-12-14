@@ -23,3 +23,19 @@ def test_spike():
 
 def test_dropout_all():
     assert sf.dropout([1, 2, 3], prob=1) == [None, None, None]
+
+def test_saturate():
+    assert sf.saturate([1, 5, 9], max_value=6) == [1, 5, 6]
+
+
+def test_quantize():
+    assert sf.quantize([1.2, 1.4], step=0.5) == [1.0, 1.5]
+
+
+def test_moving_average():
+    assert sf.moving_average([2, 4, 6], size=2) == [2.0, 3.0, 5.0]
+
+
+def test_remove_outliers():
+    data = [1] * 20 + [100]
+    assert sf.remove_outliers(data, limit=3)[-1] is None
